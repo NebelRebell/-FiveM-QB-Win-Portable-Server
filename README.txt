@@ -28,6 +28,32 @@ siehe Abschnitt "Datenbank-Erstinitialisierung") - das ist normal
 und passiert nur einmal pro Rechner.
 
 --------------------------------------------------------------------
+Server-Einstellungen (server-data\server.cfg)
+--------------------------------------------------------------------
+Alles hier ist optional und kann jederzeit angepasst werden, ausser
+sv_licenseKey (Pflicht, siehe oben):
+
+- sv_projectName / sv_projectDesc: Name/Beschreibung fuer die
+  Serverliste, leer lassen ist erlaubt.
+- Admin-Rechte (Abschnitt "SERVER ADMINS"): add_principal
+  identifier.fivem:xxxxx qbcore.god / ...yyyyyy qbcore.admin -
+  die Platzhalter xxxxx/yyyyyy durch die eigene FiveM-Identifier
+  ersetzen. Diese findet man in der Server-Konsole beim ersten
+  Verbinden (Zeile mit license:/fivem:/discord: usw.). Die
+  Rechte-Hierarchie ist God > Admin > Mod (siehe Kommentare in
+  server.cfg).
+- sv_enforceGameBuild: legt fest, mit welchem GTA5-Gamebuild sich
+  Spieler verbinden muessen (Standard: 3095). Nur aendern, wenn ihr
+  wisst, dass eure Ressourcen/MLOs einen anderen Build brauchen.
+- load_server_icon / banner_detail / banner_connecting / Homepage /
+  Discord usw.: reine Anzeige-Infos fuers Connect-Menue, ohne
+  Funktion fuer den Serverbetrieb selbst.
+- bl:framework / bl:inventory / bl:context / bl:target / bl:textui
+  usw.: Bridge-Convars fuer spaeter nachinstallierte Community-
+  Ressourcen (z.B. ox_lib-Textui). Ohne die passende Ressource
+  haben sie keine Wirkung und koennen ignoriert werden.
+
+--------------------------------------------------------------------
 Ordnerstruktur
 --------------------------------------------------------------------
 server\                 FXServer Windows-Artifacts (Build 25770,
