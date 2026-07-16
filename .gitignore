@@ -1,0 +1,9 @@
+# Live-Datenbankzustand: wird bei jedem Erststart automatisch
+# ueber init-db.bat neu angelegt (siehe README.txt). Darf nicht
+# committet werden - ist Laufzeitzustand, kein Quellmaterial.
+/mariadb/data/
+
+# FXServer-Laufzeitdateien
+/server-data/cache/
+/server-data/.replxx_history
+/server/crashes/

@@ -1,0 +1,83 @@
+Hier die Anweisung für Claude Code, direkt einfügbar:
+
+
+
+Erstelle in diesem Ordner (aktuelles Arbeitsverzeichnis, Wechselfestplatte, Windows) einen vollständig portablen FiveM QBCore Testserver gemäß https://docs.fivem.net/docs/server-manual/setting-up-a-server/. Wichtigste Randbedingung: Der Laufwerksbuchstabe ändert sich zwischen Rechnern. Sämtliche Skripte und Konfigurationen dürfen ausschließlich relative Pfade verwenden (%~dp0 in Batch-Dateien), keine absoluten Pfade, keine Registry-Einträge, keine Windows-Dienste, keine Installationen außerhalb dieses Ordners.
+
+
+
+Ordnerstruktur anlegen:
+
+
+
+
+
+server\ für die FiveM Server-Artifacts
+
+
+
+server-data\ für Serverdaten, Ressourcen und server.cfg
+
+Gamebuild des Servers ist 2944
+
+mariadb\ für die portable Datenbank
+
+
+
+start-server.bat, start-db.bat, stop-db.bat im Wurzelverzeichnis
+
+
+
+Schritte:
+
+
+
+
+
+Aktuelle Windows Server-Artifacts (recommended Build) von https://runtime.fivem.net/artifacts/fivem/build_server_windows/master/ herunterladen und nach server\ entpacken.
+
+
+
+cfx-server-data von https://github.com/citizenfx/cfx-server-data klonen und Inhalt nach server-data\ übernehmen.
+
+
+
+QBCore Framework installieren: qb-core und die Standard-Ressourcen gemäß https://github.com/qbcore-framework in server-data\resources[qb]\ klonen. Mindestumfang für einen lauffähigen Testserver: qb-core, qb-multicharacter, qb-spawn, qb-apartments, qb-clothing, qb-weathersync, qb-smallresources, oxmysql (von https://github.com/CommunityOx/oxmysql, Release-Build verwenden, nicht den Quellcode).
+
+
+
+Portable MariaDB: Aktuelle stabile MariaDB als Windows ZIP (kein MSI) herunterladen, nach mariadb\ entpacken. Datenverzeichnis mit mariadb-install-db.exe initialisieren, Root ohne Passwort oder mit Passwort "qbcore" (dokumentieren). Datenbank "qbcore" anlegen und die QBCore SQL-Dateien der installierten Ressourcen importieren.
+
+
+
+server.cfg in server-data\ erstellen mit:
+
+
+
+
+
+sv_licenseKey [KEY EINGEBEN]
+
+
+
+oxmysql Connection String auf 127.0.0.1 mit Datenbank qbcore
+
+
+
+Korrekte ensure-Reihenfolge: oxmysql zuerst, dann qb-core, dann restliche [qb]-Ressourcen
+
+
+
+sv_maxclients 8, lokaler Testbetrieb, sv_master1 leer lassen (Server nicht öffentlich listen)
+
+
+
+
+
+start-db.bat: startet mysqld aus mariadb\ mit --console und relativem datadir. stop-db.bat: fährt die Datenbank sauber über mysqladmin shutdown herunter. start-server.bat: prüft ob die Datenbank läuft, startet sie andernfalls, wartet auf Port 3306, startet dann server\FXServer.exe mit +exec server.cfg aus server-data\ heraus.
+
+
+
+Abschluss: README.txt im Wurzelverzeichnis mit Startreihenfolge, Zugangsdaten der Datenbank und Hinweis, dass beim ersten Start die Firewall-Abfrage bestätigt werden muss. Anschließend Teststart durchführen und Konsolenausgabe auf Fehler prüfen, insbesondere oxmysql-Verbindung und qb-core Ladevorgang.
+
+Arbeite die Schritte sequentiell ab und verifiziere jeden Schritt, bevor der nächste beginnt.

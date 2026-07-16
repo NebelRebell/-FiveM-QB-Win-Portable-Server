@@ -1,0 +1,6 @@
+*.cfg
+!server.cfg
+/cache/
+/resources/\[local\]/
+/db/
+.replxx_history
